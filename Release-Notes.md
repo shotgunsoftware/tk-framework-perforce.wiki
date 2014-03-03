@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.0.7
+Various fixes and improvements
+
+*Details:*
+- Addition of hooks for storing and loading review (version) data
+- Default store/load publish hooks now use a combination of perforce attributes and Shotgun attachments
+- Improvements to file utils to be a lot more robust
+- Added functions to construct/deconstruct Perforce url's from depot paths
+- Lots of other changes!
+
 # v0.0.6
 Added missing P4Python build for OSX plus other minor tweaks
 
@@ -17,6 +27,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
