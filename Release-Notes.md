@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.0.8
+General improvements and restructuring
+
 # v0.0.7
 Various fixes and improvements
 
@@ -27,6 +30,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
