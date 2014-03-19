@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.0
+Various improvements and fixes:
+
+*Details:*
+- Default get-perforce/shotgun hooks no longer assume custom sg field.
+- Updated hook for loader to be compatible with latest version
+- Moved hooks from games config into framework
+- Added utility method to get change details
+- Connecting without a workspace is now supported correctly
+
 # v0.0.9
 General improvements and fixes
 
@@ -37,6 +47,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
