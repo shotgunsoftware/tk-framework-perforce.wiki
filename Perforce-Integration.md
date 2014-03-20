@@ -1,6 +1,4 @@
-# Perforce Integration
-
-The Shotgun Toolkit Perforce integration helps streamline the process of working with Perforce from within the various Toolkit apps and engines.
+The Shotgun Toolkit Perforce integration streamlines the process of working with Perforce from within the various Toolkit apps and engines.
 
 This means that your artists can concentrate more on creating amazing assets and less on the process of managing those assets within Perforce.
 
