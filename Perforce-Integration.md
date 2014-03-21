@@ -27,7 +27,7 @@ The Perforce framework contains a set of common functionality that is then used 
 
 This app provides common Perforce related commands across the different engines & dcc packages (e.g. Maya & Photoshop).
 
-LINKBOX_APP:shotgunsoftware/tk-multi-perforce
+LLINKBOX_APP:shotgunsoftware/tk-multi-perforce
 
 ## 3. Custom hooks
 
