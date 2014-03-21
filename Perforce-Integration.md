@@ -15,7 +15,7 @@ It doesn't provide a VFX workflow where artists will often need to work with old
 The integration consists of a number of components.  These include a new framework, two new apps and a set of custom hooks that work in conjunction with the other Toolkit apps to make them Perforce aware:
 
 <center>
-<img src='images/overview.png' class='drop-shadow'>
+<img src='perforce_integration/overview.png' class='drop-shadow'>
 </center>
 
 ## 1. Perforce Framework
