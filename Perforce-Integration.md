@@ -1,9 +1,8 @@
 The Shotgun Toolkit Perforce integration streamlines the process of working with Perforce from within the various Toolkit apps and engines.
 
-This means that your artists can concentrate more on creating amazing assets and less on the process of managing those assets within Perforce.
+Perforce operations are built into the standard Toolkit File Manager & Publish apps so they just happen as part of the normal workflow.  Perforce changes and file revisions are then tracked in Shotgun against the correct assets and tasks.
 
-# Introduction
-
+This frees up your artists to concentrate more on creating amazing assets and less on the process of managing those assets within Perforce.
 
 # Who is this for?
 
@@ -13,14 +12,30 @@ It doesn't provide a VFX workflow where artists will often need to work with old
 
 # Implementation
 
-The Perforce integrations is provided as a new framework (link) together with a couple of additional apps.
+The integration consists of a number of parts including a new framework, a couple of new apps and a set of custom hooks that work with our regular apps:
 
-The framework contains 
+[image]
 
-# Installation
+1. Perforce Framework
+LINKBOX_APP:shotgunsoftware/tk-framework-perforce
 
+2. Multi Perforce App
+LINKBOX_APP:shotgunsoftware/tk-multi-perforce
 
+3. Custom hooks
+
+4. Perforce <-> Shotgun Sync Daemon
+LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync
 
 # Restrictions
 
-#
+There are currently some restrictions when using Toolkit with Perforce - these are actively being addressed and will be lifted in a future release.
+
+1. Perforce Workspace Mapping
+2. 
+
+# Example Configuration
+
+We provide an example Games configuration 
+
+LINKBOX_APP:shotgunsoftware/tk-config-games
