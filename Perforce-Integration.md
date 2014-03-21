@@ -16,17 +16,17 @@ The integration consists of a number of parts including a new framework, a coupl
 
 [image]
 
-1. Perforce Framework
+## 1. Perforce Framework
 
 LINKBOX_APP:shotgunsoftware/tk-framework-perforce
 
-2. Multi Perforce App
+## 2. Multi Perforce App
 
 LINKBOX_APP:shotgunsoftware/tk-multi-perforce
 
-3. Custom hooks
+## 3. Custom hooks
 
-4. Perforce <-> Shotgun Sync Daemon
+## 4. Perforce <-> Shotgun Sync Daemon
 
 LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync
 
