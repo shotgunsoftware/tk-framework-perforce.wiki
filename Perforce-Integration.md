@@ -27,7 +27,7 @@ The Perforce framework contains a set of common functionality that is then used 
 
 This app provides common Perforce related commands across the different engines & dcc packages (e.g. Maya & Photoshop).
 
-LLINKBOX_APP:shotgunsoftware/tk-multi-perforce
+LINKBOX_APP:shotgunsoftware/tk-multi-perforce:Take a look at the functionality the Perforce app provides.
 
 ## 3. Custom hooks
 
@@ -37,7 +37,7 @@ The custom hooks provided as part of the framework are where the integration act
 
 Finally, the Perforce sync daemon creates entities in Shotgun for any newly submitted Perforce file revisions and changes.  These are created with links to the correct entities (e.g. Assets) and tasks as required.
 
-LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync
+LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync:Take a look at how the Perforce Sync app works.
 
 Note: it's important that this daemon is running to ensure that all changes are synced in a timely fashion between Perforce and Shotgun.  Please read the app documentation for further details.
 
