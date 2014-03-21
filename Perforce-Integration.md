@@ -12,38 +12,48 @@ It doesn't provide a VFX workflow where artists will often need to work with old
 
 # Implementation
 
-The integration consists of a number of parts including a new framework, a couple of new apps and a set of custom hooks that work with our regular apps:
+The integration consists of a number of components.  These include a new framework, two new apps and a set of custom hooks that work in conjunction with the other Toolkit apps to make them Perforce aware:
 
-[image]
+<center>
+<img src='images/overview.png' class='drop-shadow'>
+</center>
 
 ## 1. Perforce Framework
 
 LINKBOX_APP:shotgunsoftware/tk-framework-perforce
 
+The Perforce framework contains all the common functionality is then be used by the other apps and hooks to provide the Perforce integration.
+
 ## 2. Multi Perforce App
 
 LINKBOX_APP:shotgunsoftware/tk-multi-perforce
 
+This app provides common Perforce related commands across multiple engines.
+
 ## 3. Custom hooks
+
+The custom app hooks provided as part of the framework are where the integration actually happens.  Custom hooks for the File Manager allow it to sync latest versions and check files out whilst the hooks for the Publish app allow it to check files back in as part of the publish process.
 
 ## 4. Perforce <-> Shotgun Sync Daemon
 
 LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync
 
+Finally, the Perforce sync daemon creates entities in Shotgun for any newly submitted Perforce file revisions and changes.  These are created with links to the correct entities (e.g. Assets) and tasks as required.
+
 # Restrictions
 
-There are currently some restrictions when using Toolkit with Perforce - these are actively being addressed and will be lifted in a future release.
+There are currently some restrictions when using Toolkit with Perforce - these are actively being addressed and will be removed in a future release.
 
-1. Perforce Workspace Mapping
-2. Configuration location
+1. Perforce Workspace Mapping - currently, all users must have their workspace mapped to the same absolute local path.  This must be the same as the Toolkit Primary file storage as configured when the project is setup with Toolkit.
+2. Configuration location - this must currently live on a shared network drive accessible to all users.
 
 # Example Configuration
 
-We provide an example Games configuration that incorporates...
+LINKBOX_CONFIG:shotgunsoftware/tk-config-games
 
-LINKBOX_APP:shotgunsoftware/tk-config-games
+We provide an example Games configuration that incorporates all the new apps together with a basic folder schema and templates for a basic game setup.  This configuration requires some additional entities to be enabled in Shotgun so please read the configuration documentation before you setup a project with it.
 
 # Feedback
 
-We're always very interested in discussion and feedback...
+As with everything to do with Toolkit, we are always very interested in discussion and any feedback that you may have.  Please post on our forums or contact toolkitsupport@shotgunsoftware.com if you have any comments.
 
