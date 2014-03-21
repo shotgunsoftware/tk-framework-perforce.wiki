@@ -53,7 +53,7 @@ There are currently some restrictions when using Toolkit with Perforce - these a
 
 We provide an example Games configuration that incorporates all the new apps together with a basic folder schema and templates for a simple game setup.  This configuration requires some additional entities to be enabled in Shotgun so please read the configuration documentation before you setup a project with it.
 
-LINKBOX_CONFIG:shotgunsoftware/tk-config-games
+LINKBOX_CONFIG:shotgunsoftware/tk-config-games:Take a look at the example Games config.
 
 # Feedback
 
