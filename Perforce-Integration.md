@@ -1,6 +1,6 @@
 The Shotgun Toolkit Perforce integration streamlines the process of working with Perforce from within the various Toolkit apps and engines.
 
-Perforce operations are built into the standard Toolkit File Manager & Publish apps so they just happen as part of the normal workflow.  Perforce changes and file revisions are then tracked in Shotgun against the correct assets and tasks.
+Perforce operations are built into the standard Toolkit File Manager, Publish and Loader apps so they just happen as part of the normal workflow.  Perforce changes and file revisions are then tracked in Shotgun against the correct assets and tasks.
 
 This frees up your artists to concentrate more on creating amazing assets and less on the process of managing those assets within Perforce.
 
@@ -20,25 +20,25 @@ The integration consists of a number of components.  These include a new framewo
 
 ## 1. Perforce Framework
 
-LINKBOX_APP:shotgunsoftware/tk-framework-perforce
-
-The Perforce framework contains all the common functionality is then be used by the other apps and hooks to provide the Perforce integration.
+The Perforce framework contains a set of common functionality that is then used by the other apps and hooks to provide the Perforce integration.
 
 ## 2. Multi Perforce App
 
-LINKBOX_APP:shotgunsoftware/tk-multi-perforce
+This app provides common Perforce related commands across the different engines & dcc packages (e.g. Maya & Photoshop).
 
-This app provides common Perforce related commands across multiple engines.
+LINKBOX_APP:shotgunsoftware/tk-multi-perforce
 
 ## 3. Custom hooks
 
-The custom app hooks provided as part of the framework are where the integration actually happens.  Custom hooks for the File Manager allow it to sync latest versions and check files out whilst the hooks for the Publish app allow it to check files back in as part of the publish process.
+The custom hooks provided as part of the framework are where the integration actually happens.  Custom hooks for the File Manager allow it to sync latest versions and check files out whilst the hooks for the Publish app allow it to check files back in as part of the publish process.
 
 ## 4. Perforce <-> Shotgun Sync Daemon
 
+Finally, the Perforce sync daemon creates entities in Shotgun for any newly submitted Perforce file revisions and changes.  These are created with links to the correct entities (e.g. Assets) and tasks as required.
+
 LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync
 
-Finally, the Perforce sync daemon creates entities in Shotgun for any newly submitted Perforce file revisions and changes.  These are created with links to the correct entities (e.g. Assets) and tasks as required.
+Note: it's important that this daemon is running to ensure that all changes are synced in a timely fashion between Perforce and Shotgun.  Please read the app documentation for further details.
 
 # Restrictions
 
@@ -46,14 +46,14 @@ There are currently some restrictions when using Toolkit with Perforce - these a
 
 1. Perforce Workspace Mapping - currently, all users must have their workspace mapped to the same absolute local path.  This must be the same as the Toolkit Primary file storage as configured when the project is setup with Toolkit.
 2. Configuration location - this must currently live on a shared network drive accessible to all users.
+3. Multiple storage roots are not currently supported.
 
 # Example Configuration
 
-LINKBOX_CONFIG:shotgunsoftware/tk-config-games
+We provide an example Games configuration that incorporates all the new apps together with a basic folder schema and templates for a simple game setup.  This configuration requires some additional entities to be enabled in Shotgun so please read the configuration documentation before you setup a project with it.
 
-We provide an example Games configuration that incorporates all the new apps together with a basic folder schema and templates for a basic game setup.  This configuration requires some additional entities to be enabled in Shotgun so please read the configuration documentation before you setup a project with it.
+LINKBOX_CONFIG:shotgunsoftware/tk-config-games
 
 # Feedback
 
 As with everything to do with Toolkit, we are always very interested in discussion and any feedback that you may have.  Please post on our forums or contact toolkitsupport@shotgunsoftware.com if you have any comments.
-
