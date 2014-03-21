@@ -1,3 +1,4 @@
+# Introduction
 The Shotgun Toolkit Perforce integration streamlines the process of working with Perforce from within the various Toolkit apps and engines.
 
 Perforce operations are built into the standard Toolkit File Manager, Publish and Loader apps so they just happen as part of the normal workflow.  Perforce changes and file revisions are then tracked in Shotgun against the correct assets and tasks.
@@ -32,7 +33,7 @@ LLINKBOX_APP:shotgunsoftware/tk-multi-perforce
 
 The custom hooks provided as part of the framework are where the integration actually happens.  Custom hooks for the File Manager allow it to sync latest versions and check files out whilst the hooks for the Publish app allow it to check files back in as part of the publish process.
 
-## 4. Perforce <-> Shotgun Sync Daemon
+## 4. Perforce Sync Daemon
 
 Finally, the Perforce sync daemon creates entities in Shotgun for any newly submitted Perforce file revisions and changes.  These are created with links to the correct entities (e.g. Assets) and tasks as required.
 
