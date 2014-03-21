@@ -35,10 +35,15 @@ LINKBOX_APP:shotgunsoftware/tk-shell-perforcesync
 There are currently some restrictions when using Toolkit with Perforce - these are actively being addressed and will be lifted in a future release.
 
 1. Perforce Workspace Mapping
-2. 
+2. Configuration location
 
 # Example Configuration
 
-We provide an example Games configuration 
+We provide an example Games configuration that incorporates...
 
 LINKBOX_APP:shotgunsoftware/tk-config-games
+
+# Feedback
+
+We're always very interested in discussion and feedback...
+
