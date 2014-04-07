@@ -3,6 +3,16 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.3
+Various minor improvements
+
+*Details:*
+- Load/Store hooks now take an optional P4 connection instance
+- Workspace can now be set to '' in connect() method to allow connection without a Workspace
+- Improved validation of Perforce user obtained from Shotgun user via hook
+- Updated to require core v0.14.47
+- Settings now work correctly with PyQt
+
 # v0.1.2
 Updated documentation
 
@@ -53,6 +63,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
