@@ -1,9 +1,11 @@
 # Introduction
 The Shotgun Toolkit Perforce integration streamlines the process of working with Perforce from within the various Toolkit apps and engines.
 
-Perforce operations are built into the standard Toolkit File Manager, Publish and Loader apps so they just happen as part of the normal workflow.  Perforce changes and file revisions are then tracked in Shotgun against the correct assets and tasks.
+<center>
+<iframe src="//www.youtube.com/embed/NFgmyM0Yp_o?rel=0" width="600" height="400" frameborder="0" allowfullscreen class="drop-shadow"></iframe>
+</center>
 
-This frees up your artists to concentrate more on creating amazing assets and less on the process of managing those assets within Perforce.
+Perforce operations are built into the standard Toolkit File Manager, Publish and Loader apps so they just happen as part of the normal workflow.  Perforce changes and file revisions are then tracked in Shotgun against the correct assets and tasks. This frees up your artists to concentrate more on creating amazing assets and less on the process of managing those assets within Perforce.
 
 # Who is this for?
 
