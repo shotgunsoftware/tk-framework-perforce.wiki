@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.6
+Fixed P4Python import issue in 3ds Max 2014
+
+*Details:*
+
+- Previously, P4Python wouldn't load into 3ds Max 2014 as it was trying to load the wrong version.
+
+
 # v0.1.5
 Added 3ds Max support
 
@@ -69,6 +77,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
