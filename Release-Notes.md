@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.9
+General bug fixes
+
+*Details:*
+
+- Fixed issue where the filter_publishes hook would fail if for some reason the path for a publish was invalid (None)
+- util.open_file_for_edit() now works correctly when the file being opened had previously been deleted from Perforce (headRev is delete or move/delete)
+
+
 # v0.1.8
 Adds .PSB support in Photoshop.
 
@@ -93,6 +102,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
