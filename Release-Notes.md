@@ -3,6 +3,9 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.11
+Updated P4Python to include SSL support for Windows VS2012 x64 version
+
 # v0.1.10
 Added Windows x64 VS2012 P4Python module for Maya 2015
 
@@ -110,6 +113,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
