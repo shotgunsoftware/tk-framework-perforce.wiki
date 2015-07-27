@@ -3,6 +3,15 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.12
+Added support for Perforce SSL connections
+
+*Details:*
+
+- Added SSL support to all versions of P4Python distributed with the framework
+- Added call to 'p4 trust' as part of connecting to Perforce to ensure the SSL fingerprint is trusted.  If it isn't then the user will be prompted to confirm the changed fingerprint.
+- Added README to the /resources folder detailing the build process for P4Python.
+
 # v0.1.11
 Updated P4Python to include SSL support for Windows VS2012 x64 version
 
