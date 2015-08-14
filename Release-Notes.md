@@ -3,6 +3,14 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.13
+Connecting to Perforce is now exclusive across multiple threads.
+
+*Details*
+
+- When connecting to Perforce from multiple threads, the user is now only presented with a single connection dialog/password entry at a time and once they have successfully connected they will no longer be prompted from other threads.
+- This requires a fix in core v0.16.18 to work correctly
+
 # v0.1.12
 Added support for Perforce SSL connections
 
