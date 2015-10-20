@@ -11,7 +11,7 @@ Perforce operations are built into the standard Toolkit File Manager, Publish an
 
 The initial release of the Perforce integration is targeted at a typical Games workflow where Artists will usually work with the latest version of assets and files.  
 
-It doesn't provide a VFX workflow where artists will often need to work with older versions of an asset.  However, this is something we would be very interested in discussing with anybody that wants to work with Perforce in this way so please contact toolkitsupport@shotgunsoftware.com if this is something you would be interested in.
+It doesn't provide a VFX workflow where artists will often need to work with older versions of an asset.  However, this is something we would be very interested in discussing with anybody that wants to work with Perforce in this way so please contact support@shotgunsoftware.com if this is something you would be interested in.
 
 # Implementation
 
@@ -59,4 +59,4 @@ LINKBOX_CONFIG:shotgunsoftware/tk-config-games:Take a look at the example Games 
 
 # Feedback
 
-As with everything to do with Toolkit, we are always very interested in discussion and any feedback that you may have.  Please post on our forums or contact toolkitsupport@shotgunsoftware.com if you have any comments.
+As with everything to do with Toolkit, we are always very interested in discussion and any feedback that you may have.  Please post on our forums or contact support@shotgunsoftware.com if you have any comments.
