@@ -3,6 +3,11 @@ changes we did for each release. We try to be as detailed as possible and includ
 bugs we have fixed, features we have added and things that may have changed. If you have
 questions about a particular release, don't hesitate to contact our support team!
 
+# v0.1.14
+**2016-Feb-19**
+
+Added user activity metrics for particular actions
+
 # v0.1.13
 Connecting to Perforce is now exclusive across multiple threads.
 
@@ -130,6 +135,8 @@ Fixed fstat utils to better handle Windows file paths
 
 # v0.0.2
 Initial version of the framework
+
+
 
 
 
