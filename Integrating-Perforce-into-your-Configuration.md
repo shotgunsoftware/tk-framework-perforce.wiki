@@ -5,7 +5,7 @@ For clarity and brevity, we're only going to be going through what is necessary 
 The Shotgun and Perforce integration is comprised of three major components.
 1. The Shotgun server
 2. The Perforce server
-3. The Perforce to Shotgun sync daemoIn
+3. The Perforce to Shotgun synchronization daemon
 
 The sync daemon will monitor commits as they are created on Perforce server and will push the commit metadata back to Shotgun server.
 
@@ -57,11 +57,11 @@ The Perforce workspace needs to contain all the files from the project root. For
 
 #### Adding authentication with Perforce in DCCs
 
-1) Open `config/env/project.yml` and add the following to the `includes` section. This will ensure that our common yaml snippets can be used.
+1) In `config/env/project.yml`, `config/env/asset.yml` and `config/env/asset_step.yml`, add the following to the `includes` section. This will ensure that our common yaml snippets can be used.
 
 ```- ./includes/perforce.yml```
 
-2) Find the `tk-maya` section under `engines` and add the following under the `apps` section. This will ensure that you can authenticate with Perforce after Maya is launched.
+2) Find the `tk-maya` section under `engines` and add the following under the `apps` section. This will ensure that you can authenticate with Perforce after Maya is launched regardless of the context.
 
 ```
 tk-multi-perforce: '@perforce_login'
@@ -109,7 +109,7 @@ We need to setup a daemon that will synchronize your Shotgun server with the Per
 
 ## Configuring Toolkit applications
 
-In the following section, we will assume you are starting a new project with no files currently in Perforce. We will first update your templates and file manager tool settings so that files are created without any version tokens, since Perforce will be tracking the versions. Then, we'll update the publish tool so we can start pushing data to Perforce. Finally, we'll update the loader settings to we can retrieve those assets from Perforce.
+In the following section, we will assume you are starting a new project with no files currently in Perforce. We will first update your templates and file manager tool settings so that files are created without any version tokens, since Perforce will be tracking the versions. Then, we'll update the publish tool so we can start pushing data to Perforce. Finally, we'll update the loader settings so we can retrieve those assets from Perforce.
 
 #### Configuring the workfiles application
 
@@ -124,9 +124,7 @@ maya_asset_snapshot: '@asset_work_area_maya/snapshots/{name}.{timestamp}.ma'
 
 3) Do the same thing inside `config/env/asset.yml`.
 
-4) In `config/env/asset.yml`, update the `includes` and `frameworks` section just like we did in `project.ml`.
-
-6) In `config/env/includes/common_apps.yml`, copy and paste the `workfiles-launch-at-startup` block. Rename the pasted copy to `workfiles-launch-at-startup-tk-maya` and update the following settings:
+4) In `config/env/includes/common_apps.yml`, copy and paste the `workfiles-launch-at-startup` block. Rename the pasted copy to `workfiles-launch-at-startup-tk-maya` and update the following settings:
 
 ```
 workfiles-launch-at-startup-tk-maya:
