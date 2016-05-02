@@ -1,6 +1,6 @@
 For clarity and brevity, we're only going to be going through what is necessary for getting Perforce up and running using Maya and only for assets. Once you are familiar with how to set it up for one DCC in one environment file, you'll be able to configure it for every DCC and every environment files.
 
-## Overview
+# Overview
 
 The Shotgun and Perforce integration is comprised of three major components.
 
@@ -14,17 +14,17 @@ The sync daemon will monitor commits as they are created on the Perforce server 
 
 On the Toolkit side, you will need to alter the pipeline configuration so that a user can authenticate with Perforce and emit `p4` commands to the server so that files are checked in and out appropriately.
 
-## Limitations
+# Limitations
 
 At the moment, the name of the user in Shotgun must match the name of the user in Perforce. This is an unfortunate limitation, but ensures that the daemon that synchronizes the Shotgun server with the data coming from Perforce knows who published new versions. We will revisit this limitation in the future.
 
-## Configuring Shotgun to track Perforce commits
+# Configuring Shotgun to track Perforce commits
 
 From the Shotgun web app, click on the user icon, then pick `Site Preferences`. Expand the `Entities` section and enable the `Revision` entity. This will allow Shotgun to track Perforce commits.
 
-## Configuring Toolkit to connect with Perforce
+# Configuring Toolkit to connect with Perforce
 
-#### Common Perforce settings, apps and hooks
+## Common Perforce settings, apps and hooks
 
 There are some boilerplate configurations that we will need in multiple environments, but we don't want to copy and paste them into multiple files. Instead, we'll put all those configurations in a single file, and then include that file into the various environment config files that use it. Create the file `config/env/includes/perforce.yml` in your pipeline configuration and paste in the following:
 
@@ -49,15 +49,15 @@ perforce_login:
 
 Now that we have all the common pieces centralized in a single file, we can start updating the configuration. We're going to assume at this point that you have a Perforce server up and running and are familiar with how to add files to the Perforce depot.
 
-#### Configuring which server to use
+## Configuring which server to use
 
 Open `config/env/includes/perforce.yml`, find the `server` setting and set it to the address of your Perforce server. The default is `tcp:localhost:1666`.
 
-#### Setting up your Perforce workspace
+## Setting up your Perforce workspace
 
 The Perforce workspace needs to contain all the files from the project root. For example, if your primary local file storage is `Y:\shotgun` and your project name is `big_buck_bunny`, then your workspace needs to at least include the entirety of the `y:\shotgun\big_buck_bunny` folder. Note that your Perforce workspace could actually be rooted at `Y:\` and `Y:\shotgun` also.
 
-#### Adding authentication with Perforce in DCCs
+## Adding authentication with Perforce in DCCs
 
 1) In `config/env/project.yml`, `config/env/asset.yml` and `config/env/asset_step.yml`, add the following to the `includes` section. This will ensure that our common yaml snippets can be used.
 
@@ -81,7 +81,7 @@ tk-framework-perforce_v0.x.x: '@perforce-framework'
 
 If you launch Maya at this point, you will be prompted to login into Perforce and pick a workspace. If you are not being prompted, please review the steps above.
 
-#### Configuring the Perforce to Shotgun daemon
+## Configuring the Perforce to Shotgun daemon
 
 We need to setup a daemon that will synchronize your Shotgun server with the Perforce server. The way that the daemon operates is that it inspects the commits going into Perforce and then registers individual publishes into Shotgun. You need to find a computer that has access to the Shotgun server, the Perforce server and the pipeline configuration in order to run this daemon.
 
@@ -127,11 +127,11 @@ on the command line and read the "General options and info" section at the begin
 
 > If your Perforce server already has a lot of commits, we recommend starting it with `-s` and a commit id so that the sync daemon doesn't look at all commits on the server.
 
-## Configuring Toolkit apps
+# Configuring Toolkit apps
 
 In the following section, we will assume you are starting a new project with no files currently in Perforce. We will first update your templates and file manager tool settings so that files are created without any version tokens, since Perforce will be tracking the versions. Then, we'll update the Publish app so we can start pushing files to Perforce. Finally, we'll update the Loader app settings so we can retrieve those files from Perforce.
 
-#### Configuring the Shotgun File Manager app
+## Configuring the Shotgun File Manager app
 
 > At the moment, only the original [Shotgun File Manager](https://support.shotgunsoftware.com/entries/95440857-Managing-your-Work-Files) is supported with Perforce.
 
@@ -176,7 +176,7 @@ If you take a closer look at the template settings, you'll notice that both the 
 
 To test that everything works, simply create a new scene for a given task. There should be no version numbers in the file name.
 
-#### Configuring the Publish app
+## Configuring the Publish app
 
 1) Open `config/env/asset_step.yml` and find the `tk-multi-publish` settings for the `tk-maya` engine and update these settings:
 
@@ -242,7 +242,7 @@ DEBUG [08:54:41 578.372955322]: Updating the Perforce counter
 
 Of particular interest are the lines `Creating Shotgun Revision entity for Perforce change 4` and `Successfully created Shotgun Revision entity14 for Perforce change 4`. This means the files were successfully synchronized with Shotgun.
 
-#### Configuring the Loader app
+## Configuring the Loader app
 
 1) In `config/env/asset_step.yml`, find the `tk-multi-loader2` section and update the following settings:
 
