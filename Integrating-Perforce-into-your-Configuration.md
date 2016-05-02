@@ -120,7 +120,7 @@ on the command line and read the "General options and info" section at the begin
 
 > We recommend adding the `--debug` argument to know what is the current status of the daemon.
 
-> Note that the Perforce user needs to be able to update Perforce counters in order for the daemon to work correctly, so it’s better to use a Perforce administrative account this the daemon.
+> Note that the Perforce user needs to be able to update Perforce counters in order for the daemon to work correctly, so it's better to use a Perforce administrative account this the daemon.
 
 > If your Perforce server already has a lot of commits, we recommend starting it with `-s` and a commit id so that the sync daemon doesn't look at all commits on the server.
 
