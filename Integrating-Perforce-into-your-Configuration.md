@@ -24,6 +24,12 @@ From the Shotgun web app, click on the user icon, then pick `Site Preferences`. 
 
 # Configuring Toolkit to connect with Perforce
 
+In the following section, we will assume that you are already familiar at deploying Toolit based piplines. If you aren't, we recommend you read our guide on how to configure your first project.
+
+LINKBOX_DOC:55:Beyond your first project
+
+At the end of this section, we will be able to pick a workspace using the Perforce Connection app and run the Perforce to Shotgun synchronization daemon. 
+
 ## Common Perforce settings, apps and hooks
 
 There are some boilerplate configurations that we will need in multiple environments, but we don't want to copy and paste them into multiple files. Instead, we'll put all those configurations in a single file, and then include that file into the various environment config files that use it. Create the file `config/env/includes/perforce.yml` in your pipeline configuration and paste in the following:
