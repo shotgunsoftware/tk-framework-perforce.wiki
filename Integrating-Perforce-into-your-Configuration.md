@@ -45,7 +45,6 @@ perforce_login:
   connect_on_startup: true
   hook_scene_operation: default
   location: {name: tk-multi-perforce, type: app_store, version: v0.1.2}
-
 ```
 
 Now that we have all the common pieces centralized in a single file, we can start updating the configuration. We're going to assume at this point that you have a Perforce server up and running and are familiar with how to add files to the Perforce depot.
@@ -114,7 +113,9 @@ We need to setup a daemon that will synchronize your Shotgun server with the Per
 
 6) If you are using login based authentication to run the daemon, it is possible for your session to timeout if the daemon remains idle for too long. Therefore we recommend using script based authentication on the command-line to run the daemon. To learn more about this feature, type
 
-```./tank --help```
+```
+./tank --help
+```
 
 on the command line and read the "General options and info" section at the beginning.
 
