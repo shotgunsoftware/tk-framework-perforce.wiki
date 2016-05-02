@@ -28,7 +28,7 @@ In the following section, we will assume that you are already familiar at deploy
 
 LINKBOX_DOC:55:Beyond your first project
 
-At the end of this section, we will be able to pick a workspace using the Perforce Connection app and run the Perforce to Shotgun synchronization daemon. 
+At the end of this section, you will be able to pick a workspace using the Perforce Connection app and run the Perforce to Shotgun synchronization daemon. 
 
 ## Common Perforce settings, apps and hooks
 
