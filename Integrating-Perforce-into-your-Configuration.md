@@ -3,8 +3,11 @@ For clarity and brevity, we're only going to be going through what is necessary 
 ## Overview
 
 The Shotgun and Perforce integration is comprised of three major components.
+
 1. The Shotgun server
+
 2. The Perforce server
+
 3. The Perforce to Shotgun synchronization daemon
 
 The sync daemon will monitor commits as they are created on the Perforce server and will push the commit metadata back to the Shotgun server.
