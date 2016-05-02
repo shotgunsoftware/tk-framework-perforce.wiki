@@ -7,9 +7,9 @@ The Shotgun and Perforce integration is comprised of three major components.
 2. The Perforce server
 3. The Perforce to Shotgun synchronization daemon
 
-The sync daemon will monitor commits as they are created on Perforce server and will push the commit metadata back to Shotgun server.
+The sync daemon will monitor commits as they are created on the Perforce server and will push the commit metadata back to the Shotgun server.
 
-On the Toolkit side, the pipeline configuration will need to be altered so that a user can authenticate with Perforce and emit `p4` commands to the server so that files are checked in and out appropriatly.
+On the Toolkit side, you will need to alter the pipeline configuration so that a user can authenticate with Perforce and emit `p4` commands to the server so that files are checked in and out appropriately.
 
 ## Limitations
 
@@ -17,13 +17,13 @@ At the moment, the name of the user in Shotgun must match the name of the user i
 
 ## Configuring Shotgun to track Perforce commits
 
-From the Shotgun web application, click on the user icon, then pick `Site Preferences`. Expand the `Entities` section and enable the `Revision` entity. This will allow Shotgun to track Perforce commits.
+From the Shotgun web app, click on the user icon, then pick `Site Preferences`. Expand the `Entities` section and enable the `Revision` entity. This will allow Shotgun to track Perforce commits.
 
 ## Configuring Toolkit to connect with Perforce
 
 #### Common Perforce settings, apps and hooks
 
-1) We need to put in place a file that will contain some boilerplate configuration that we don't want to copy paste into multiple files. We recommend that you create the file `config/env/includes/perforce.yml` in your pipeline configuration and paste the following:
+There are some boilerplate configurations that we will need in multiple environments, but we don’t want to copy and paste them into multiple files. Instead, we’ll put all those configurations in a single file, and then include that file into the various environment config files that use it. Create the file `config/env/includes/perforce.yml` in your pipeline configuration and paste in the following:
 
 ```
 perforce-framework:
@@ -61,7 +61,7 @@ The Perforce workspace needs to contain all the files from the project root. For
 
 ```- ./includes/perforce.yml```
 
-2) Find the `tk-maya` section under `engines` and add the following under the `apps` section. This will ensure that you can authenticate with Perforce after Maya is launched regardless of the context.
+2) In each of the files found in step 1, find the `tk-maya` section under `engines` and add the following under the `apps` section. This will ensure that you can authenticate with Perforce after Maya is launched regardless of the context.
 
 ```
 tk-multi-perforce: '@perforce_login'
@@ -73,7 +73,7 @@ tk-multi-perforce: '@perforce_login'
 tk-framework-perforce_v0.x.x: '@perforce-framework'
 ```
 
-4) Run `tank cache_apps` to download all the tools we've just added.
+4) Run `./tank cache_apps` to download all the tools we've just added.
 
 If you launch Maya at this point, you will be prompted to login into Perforce and pick a workspace. If you are not being prompted, please review the steps above.
 
@@ -84,22 +84,36 @@ We need to setup a daemon that will synchronize your Shotgun server with the Per
 1) At the root of your Shotgun project, you will need to create the file `tank/config/tank_configs.yml`. Given the example above, that would be `Y:\shotgun\big_buck_bunny\tank\config\tank_configs.yml`.
 
 2) In this file, we will put the path to the pipeline configuration for this project. For example, if your pipeline configuration was located at `X:\shotgun\big_buck_bunny\pipeline`, you will enter the following.
+
+```
 - win32: "X:\shotgun\big_buck_bunny\pipeline"
   linux2: "/mnt/shotgun/big_buck_bunny/pipeline"
   darwin: "/mnt/shotgun/big_buck_bunny/pipeline"
+```
 
 > Note that traditionally in Toolkit, dictionaries such as this one are using the keys `windows`, `linux` and `darwin`. This is a bug that needs to be addressed on our end.
 
 3) Commit this file into Perforce.
 
-4) On the command line, type the following: `./tank install_app project tk-shell tk-shell-perforcesync`.
+4) On the command line, type the following:
 
-5) On the computer you have designated to run the daemon, launch the daemon using the following command.
-`./tank --debug sync_perforce_daemon -s 123456 -u <perforce user> -p <perforce password>`
+```
+./tank install_app project tk-shell tk-shell-perforcesync
+```
 
-6) If you are using login based authentication to run the daemon, it is possible for your session to timeout if the daemon remains idle for too long. Therefore we recommend using script based authentication on the command-line to run the daemon. To learn more about this feature, type tank --help on the command line and read the "General options and info" section at the beginning.
+5) On the computer you have designated to run the daemon, launch the daemon using the following command:
 
-> Note that `--script-name` and `--script-key` requires to upgrade the Toolkit Core to v0.17.24 or greater.
+```
+./tank --debug sync_perforce_daemon -s 123456 -u <perforce user> -p <perforce password>
+```
+
+6) If you are using login based authentication to run the daemon, it is possible for your session to timeout if the daemon remains idle for too long. Therefore we recommend using script based authentication on the command-line to run the daemon. To learn more about this feature, type
+
+```./tank --help```
+
+on the command line and read the "General options and info" section at the beginning.
+
+> Note that `--script-name` and `--script-key` require that you upgrade the Toolkit Core to v0.17.24 or greater.
 
 > We recommend adding the `--debug` argument to know what is the current status of the daemon.
 
@@ -107,11 +121,13 @@ We need to setup a daemon that will synchronize your Shotgun server with the Per
 
 > If your Perforce server already has a lot of commits, we recommend starting it with `-s` and a commit id so that the sync daemon doesn't look at all commits on the server.
 
-## Configuring Toolkit applications
+## Configuring Toolkit apps
 
-In the following section, we will assume you are starting a new project with no files currently in Perforce. We will first update your templates and file manager tool settings so that files are created without any version tokens, since Perforce will be tracking the versions. Then, we'll update the publish tool so we can start pushing data to Perforce. Finally, we'll update the loader settings so we can retrieve those assets from Perforce.
+In the following section, we will assume you are starting a new project with no files currently in Perforce. We will first update your templates and file manager tool settings so that files are created without any version tokens, since Perforce will be tracking the versions. Then, we'll update the Publish app so we can start pushing files to Perforce. Finally, we'll update the Loader app settings so we can retrieve those files from Perforce.
 
-#### Configuring the workfiles application
+#### Configuring the Shotgun File Manager app
+
+> At the moment, only the original [Shotgun File Manager](https://support.shotgunsoftware.com/entries/95440857-Managing-your-Work-Files) is supported with Perforce.
 
 1) Inside `config/core/templates.yml`, find the following templates and update them so the version number is gone:
 
@@ -124,7 +140,7 @@ maya_asset_snapshot: '@asset_work_area_maya/snapshots/{name}.{timestamp}.ma'
 
 3) Do the same thing inside `config/env/asset.yml`.
 
-4) In `config/env/includes/common_apps.yml`, copy and paste the `workfiles-launch-at-startup` block. Rename the pasted copy to `workfiles-launch-at-startup-tk-maya` and update the following settings:
+4) In `config/env/includes/common_apps.yml`, copy the `workfiles-launch-at-startup` block and paste it below itself. Rename the pasted copy to `workfiles-launch-at-startup-tk-maya` and update the following settings:
 
 ```
 workfiles-launch-at-startup-tk-maya:
@@ -133,7 +149,7 @@ workfiles-launch-at-startup-tk-maya:
   hook_scene_operation: '{tk-framework-perforce_v0.x.x}/tk-multi-workfiles/scene_operation_tk-maya.py'
 ```
 
-7) In `config/env/asset_step.yml`, find the `tk-multi-workfile` settings under the `tk-maya` section and update the following settings.
+7) In `config/env/asset_step.yml`, find the `tk-multi-workfiles` settings under the `tk-maya` section and update the following settings:
 
 ```
 workfiles-launch-at-startup-tk-maya:
@@ -146,7 +162,7 @@ workfiles-launch-at-startup-tk-maya:
     template_work_area: asset_work_area_maya
 ```
 
-If you take a closer look at the template settings, you'll notice that both the work area and publish area now pointing to the same location, which means we will be publishing and working from the same location, in accordance to a Perforce workflow.
+If you take a closer look at the template settings, you'll notice that both the work area and publish area now point to the same location, which means we will be publishing and working from the same location, in accordance to a Perforce workflow.
 
 8) In the same file, update the `includes` and `frameworks` section just like we did in `project.yml`.
 
@@ -154,7 +170,7 @@ If you take a closer look at the template settings, you'll notice that both the 
 
 To test that everything works, simply create a new scene for a given task. There should be no version numbers in the file name.
 
-#### Configuring the publish application
+#### Configuring the Publish app
 
 1) Open `config/env/asset_step.yml` and find the `tk-multi-publish` settings for the `tk-maya` engine and update these settings:
 
@@ -182,7 +198,7 @@ tk-multi-publish:
 
 > Note that in the `secondary_outputs` section of the `tk-multi-publish` settings, you can turn the `selected` setting to `false`if you don't want Toolkit to commit files to Perforce on your behalf by default.
 
-> If you are using another DCC than Maya to test this, simply substitute `tk-maya` in the previous hook settings to the DCC you wish to use. You can find Perforce aware versions of the publish hooks for 3dsmax, Photoshop and Maya [here](https://github.com/shotgunsoftware/tk-framework-perforce/tree/master/hooks/tk-multi-publish). If you are using another DCC, you will need to roll out your own version of the hooks for the moment.
+> If you are using a DCC other than Maya to test this, simply replace `tk-maya` in the previous hook settings with the DCC you wish to use. You can find Perforce aware-versions of the publish hooks for 3dsmax, Photoshop and Maya [here](https://github.com/shotgunsoftware/tk-framework-perforce/tree/master/hooks/tk-multi-publish). If you are using another DCC, you will need to roll out your own version of the hooks for the moment.
 
 2) Inside `config/core/templates.yml`, you can optionally remove the lines for `asset_publish_area_maya` and `maya_asset_publish` as these won't be necessary anymore.
 
@@ -193,10 +209,10 @@ You are now ready to test publishing to Perforce.
 1. Launch Maya.
 2. Create a new scene in the file manager.
 3. Add some geometry to it for testing.
-4. Use the Toolkit file manager to save the scene.
-5. Use the Toolkit pushing tool to publish the scene.
+4. Use the Shotgun File Manager to save the scene.
+5. Use the Publish app to publish the scene.
 
-If you switch over to the output of the Perforce sync tool, you should see something similar in the tool's output.
+If you switch over to the output of the Perforce sync tool, you should see something similar to this in the tool's output.
 
 ```
 DEBUG [08:54:41 73.5399723053]: Looking for the next change submitted to 
@@ -220,7 +236,7 @@ DEBUG [08:54:41 578.372955322]: Updating the Perforce counter
 
 Of particular interest are the lines `Creating Shotgun Revision entity for Perforce change 4` and `Successfully created Shotgun Revision entity14 for Perforce change 4`. This means the files were successfully synchronized with Shotgun.
 
-#### Configuring the loader
+#### Configuring the Loader app
 
 1) In `config/env/asset_step.yml`, find the `tk-multi-loader2` section and update the following settings:
 
@@ -234,6 +250,6 @@ That's it. Now you'll be able to import files into your scenes. To test,
 
 1. Launch Maya.
 2. Create a new scene in the file manager.
-3. Use the loader app to reference a file.
+3. Use the Loader app to reference a file.
 
 Note that if the file is not currently in your workspace, it will be copied from the server.
