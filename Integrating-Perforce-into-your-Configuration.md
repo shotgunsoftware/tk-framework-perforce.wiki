@@ -149,7 +149,7 @@ workfiles-launch-at-startup-tk-maya:
   hook_scene_operation: '{tk-framework-perforce_v0.x.x}/tk-multi-workfiles/scene_operation_tk-maya.py'
 ```
 
-7) In `config/env/asset_step.yml`, find the `tk-multi-workfiles` settings under the `tk-maya` section and update the following settings:
+5) In `config/env/asset_step.yml`, find the `tk-multi-workfiles` settings under the `tk-maya` section and update the following settings:
 
 ```
 workfiles-launch-at-startup-tk-maya:
@@ -164,9 +164,9 @@ workfiles-launch-at-startup-tk-maya:
 
 If you take a closer look at the template settings, you'll notice that both the work area and publish area now point to the same location, which means we will be publishing and working from the same location, in accordance to a Perforce workflow.
 
-8) In the same file, update the `includes` and `frameworks` section just like we did in `project.yml`.
+6) In the same file, update the `includes` and `frameworks` section just like we did in `project.yml`.
 
-9) You can remove the settings for the `tk-multi-snapshot` app since it is not compatible with the Perforce workflow.
+7) You can remove the settings for the `tk-multi-snapshot` app since it is not compatible with the Perforce workflow.
 
 To test that everything works, simply create a new scene for a given task. There should be no version numbers in the file name.
 
