@@ -24,7 +24,7 @@ From the Shotgun web app, click on the user icon, then pick `Site Preferences`. 
 
 # Configuring Toolkit to connect with Perforce
 
-In the following section, we will assume that you are already familiar at deploying Toolit based piplines. If you aren't, we recommend you read our guide on how to configure your first project.
+In the following section, we will assume that you are already familiar at deploying Toolkit based pipelines. If you aren't, we recommend you read our guide on how to configure your first project.
 
 LINKBOX_DOC:55:Beyond your first project
 
