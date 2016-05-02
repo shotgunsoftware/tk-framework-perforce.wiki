@@ -62,7 +62,9 @@ The Perforce workspace needs to contain all the files from the project root. For
 
 1) In `config/env/project.yml`, `config/env/asset.yml` and `config/env/asset_step.yml`, add the following to the `includes` section. This will ensure that our common yaml snippets can be used.
 
-```- ./includes/perforce.yml```
+```
+- ./includes/perforce.yml
+```
 
 2) In each of the files found in step 1, find the `tk-maya` section under `engines` and add the following under the `apps` section. This will ensure that you can authenticate with Perforce after Maya is launched regardless of the context.
 
