@@ -26,7 +26,7 @@ From the Shotgun web app, click on the user icon, then pick `Site Preferences`. 
 
 #### Common Perforce settings, apps and hooks
 
-There are some boilerplate configurations that we will need in multiple environments, but we don’t want to copy and paste them into multiple files. Instead, we’ll put all those configurations in a single file, and then include that file into the various environment config files that use it. Create the file `config/env/includes/perforce.yml` in your pipeline configuration and paste in the following:
+There are some boilerplate configurations that we will need in multiple environments, but we don't want to copy and paste them into multiple files. Instead, we’ll put all those configurations in a single file, and then include that file into the various environment config files that use it. Create the file `config/env/includes/perforce.yml` in your pipeline configuration and paste in the following:
 
 ```
 perforce-framework:
