@@ -1,5 +1,9 @@
 For clarity and brevity, we're only going to be going through what is necessary for getting Perforce up and running using Maya and only for assets. Once you are familiar with how to set it up for one DCC in one environment file, you'll be able to configure it for every DCC and every environment files.
 
+If you are not familiar with what our Perforce integration offers, we recommend you take a look at this page first.
+
+LINKBOX_DOC:54:Perforce Integration
+
 # Overview
 
 The Shotgun and Perforce integration is comprised of three major components.
