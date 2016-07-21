@@ -100,12 +100,15 @@ We need to setup a daemon that will synchronize your Shotgun server with the Per
 2) In this file, we will put the path to the pipeline configuration for this project. For example, if your pipeline configuration was located at `X:\shotgun\big_buck_bunny\pipeline`, you will enter the following.
 
 ```
-- win32: "X:\shotgun\big_buck_bunny\pipeline"
+# Be careful to put double backslashes if using backslashes. Otherwise the yaml file reader will try to
+# interpret "\s", "\b" and "\p" as single characters.
+- win32: "X:\\shotgun\\big_buck_bunny\\pipeline" 
   linux2: "/mnt/shotgun/big_buck_bunny/pipeline"
   darwin: "/mnt/shotgun/big_buck_bunny/pipeline"
 ```
 
 > Note that traditionally in Toolkit, dictionaries such as this one are using the keys `windows`, `linux` and `darwin`. This is a bug that needs to be addressed on our end.
+
 
 3) Commit this file into Perforce.
 
