@@ -51,11 +51,11 @@ There are currently some restrictions when using Toolkit with Perforce - these a
 2. Configuration location - this must currently live on a shared network drive accessible to all users.
 3. Multiple storage roots are not currently supported.
 
-# Example Configuration
+# Configuration
 
-We provide an example Games configuration that incorporates all the new apps together with a basic folder schema and templates for a simple game setup.  This configuration requires some additional entities to be enabled in Shotgun so please read the configuration documentation before you setup a project with it.
+We provide a step by step guide on how to take a configuration and update it for Perforce compatibility.  This involves updating some settings on your Shotgun site, adding your Perforce server information to your configuration, setting up your workspace, updating your directory structure and file naming conventions, and updating your apps and hooks for Perforce.
 
-LINKBOX_CONFIG:shotgunsoftware/tk-config-games:Take a look at the example Games config.
+LINKBOX_DOC:61:Adding Perforce support to a configuration.
 
 # Feedback
 
