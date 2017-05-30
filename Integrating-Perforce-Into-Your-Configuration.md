@@ -1,4 +1,4 @@
-For clarity and brevity, we're only going to be going through what is necessary for getting Perforce up and running using Maya and only for assets. Once you are familiar with how to set it up for one DCC in one environment file, you'll be able to configure it for every DCC and every environment files.
+For clarity and brevity, we're only going to be going through what is necessary for getting Perforce up and running using Maya and only for assets. Once you are familiar with how to set it up for one Software in one environment file, you'll be able to configure it for every Software and every environment file.
 
 If you are not familiar with what our Perforce integration offers, we recommend you take a look at this page first.
 
@@ -67,7 +67,7 @@ Open `config/env/includes/perforce.yml`, find the `server` setting and set it to
 
 The Perforce workspace needs to contain all the files from the project root. For example, if your primary local file storage is `Y:\shotgun` and your project name is `big_buck_bunny`, then your workspace needs to at least include the entirety of the `y:\shotgun\big_buck_bunny` folder. Note that your Perforce workspace could actually be rooted at `Y:\` and `Y:\shotgun` also.
 
-## Adding authentication with Perforce in DCCs
+## Adding authentication with Perforce in Software
 
 1) In `config/env/project.yml`, `config/env/asset.yml` and `config/env/asset_step.yml`, add the following to the `includes` section. This will ensure that our common yaml snippets can be used.
 
@@ -217,7 +217,7 @@ tk-multi-publish:
 
 > Note that in the `secondary_outputs` section of the `tk-multi-publish` settings, you can turn the `selected` setting to `false`if you don't want Toolkit to commit files to Perforce on your behalf by default.
 
-> If you are using a DCC other than Maya to test this, simply replace `tk-maya` in the previous hook settings with the DCC you wish to use. You can find Perforce aware-versions of the publish hooks for 3dsmax, Photoshop and Maya [here](https://github.com/shotgunsoftware/tk-framework-perforce/tree/master/hooks/tk-multi-publish). If you are using another DCC, you will need to roll out your own version of the hooks for the moment.
+> If you are using a Software other than Maya to test this, simply replace `tk-maya` in the previous hook settings with the Software you wish to use. You can find Perforce aware-versions of the publish hooks for 3dsmax, Photoshop and Maya [here](https://github.com/shotgunsoftware/tk-framework-perforce/tree/master/hooks/tk-multi-publish). If you are using another Software, you will need to roll out your own version of the hooks for the moment.
 
 2) Inside `config/core/templates.yml`, you can optionally remove the lines for `asset_publish_area_maya` and `maya_asset_publish` as these won't be necessary anymore.
 
