@@ -146,7 +146,7 @@ In the following section, we will assume you are starting a new project with no 
 
 ## Configuring the Shotgun File Manager app
 
-> At the moment, only the original [Shotgun File Manager](https://support.shotgunsoftware.com/entries/95440857-Managing-your-Work-Files) is supported with Perforce.
+> At the moment, only the original Shotgun File Manager is supported with Perforce.
 
 1) Inside `config/core/templates.yml`, find the following templates and update them so the version number is gone:
 
