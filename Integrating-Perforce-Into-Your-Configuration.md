@@ -1,3 +1,9 @@
+# Deprecation Note
+
+This tutorial was written with the `tk-config-default` configuration, not `tk-config-default2`, in mind. It refers to the original versions of the workfiles and publisher app. The newer apps, Workfiles 2 and Publisher 2, have not been certified yet with the Perforce integration. As such, we have not certified the `tk-config-default2` configuration to be used with the Perforce framework.
+
+# Foreword
+
 For clarity and brevity, we're only going to be going through what is necessary for getting Perforce up and running using Maya and only for assets. Once you are familiar with how to set it up for one Software in one environment file, you'll be able to configure it for every Software and every environment file.
 
 If you are not familiar with what our Perforce integration offers, we recommend you take a look at this page first.
