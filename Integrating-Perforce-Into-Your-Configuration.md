@@ -1,6 +1,6 @@
 # Deprecation Note
 
-This tutorial was written with the `tk-config-default` configuration, not `tk-config-default2`, in mind. It refers to the original versions of the workfiles and publisher app. The newer apps, Workfiles 2 and Publisher 2, have not been certified yet with the Perforce integration. As such, we have not certified the `tk-config-default2` configuration to be used with the Perforce framework.
+This tutorial was written with the `tk-config-default` configuration, not `tk-config-default2`, in mind. It refers to the original versions of the workfiles and publisher app. The newer apps, Workfiles 2 and Publisher 2, are not compatible with the hooks provided by the Perforce integration. Also, the structure of the configuration in `tk-config-default2` has been heavily modified. As such, any file referenced by this tutorial is not going to match what you find in the newest configuration.
 
 # Foreword
 
